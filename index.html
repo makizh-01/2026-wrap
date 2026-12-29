@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1f0a12">
+  <title>2026 — A Year of Loving You, Dhanya D</title>
+  <meta name="description" content="A romantic interactive 2026 year-in-review scrapbook, Wrapped experience, and love letter.">
+
+  <!-- Google Fonts: Luxury serif, handwritten romance, crisp modern UI (graceful offline fallbacks included in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Inline romantic heart favicon (no external file needed) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b0d19'/%3E%3Cpath d='M32 50s-16-10.2-19.6-19.6C9.7 23.3 14.3 16 22 16c4.2 0 7.7 2.2 10 5.4C34.3 18.2 37.8 16 42 16c7.7 0 12.3 7.3 9.6 14.4C48 39.8 32 50 32 50z' fill='%23e8a4b0'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+  <!-- Ambient Global Particle Canvas (floating petals, hearts, sparkles, bokeh) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Curtain Wipe Overlay (used for Replay & dramatic transitions) -->
+  <div id="curtain-wipe" class="curtain-wipe" aria-hidden="true">
+    <div class="curtain-emblem">
+      <svg viewBox="0 0 100 100" class="curtain-heart" aria-hidden="true">
+        <path d="M50 86C50 86 14 63 14 36.5C14 23.5 24 14 36.5 14C43.5 14 48.3 18 50 22.8C51.7 18 56.5 14 63.5 14C76 14 86 23.5 86 36.5C86 63 50 86 50 86Z"/>
+      </svg>
+      <span class="curtain-caption">Rewinding our year…</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PRELOADER — Romantic Animated Loading Screen
+       ========================================================= -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader-backdrop"></div>
+    <div class="preloader-content">
+      <div class="preloader-orbit">
+        <svg class="preloader-ring" viewBox="0 0 160 160" aria-hidden="true">
+          <defs>
+            <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7d6c8"/>
+              <stop offset="50%" stop-color="#d8929b"/>
+              <stop offset="100%" stop-color="#f3c7a7"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="80" cy="80" r="68"/>
+          <circle class="ring-progress" cx="80" cy="80" r="68" id="preloader-circle"/>
+        </svg>
+        <svg class="preloader-heart" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 84C50 84 15 61 15 36.5C15 23.8 24.8 14.5 36.8 14.5C43.5 14.5 48.3 18.2 50 23C51.7 18.2 56.5 14.5 63.2 14.5C75.2 14.5 85 23.8 85 36.5C85 61 50 84 50 84Z"/>
+        </svg>
+        <span class="orbit-spark orbit-spark-1"></span>
+        <span class="orbit-spark orbit-spark-2"></span>
+        <span class="orbit-spark orbit-spark-3"></span>
+      </div>
+
+      <p class="preloader-eyebrow">Prepared with love by Makizh N · 2026</p>
+      <p id="preloader-message" class="preloader-message">Gathering our 2026 memories…</p>
+      <div class="preloader-bar-wrap">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+      <span id="preloader-percent" class="preloader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP PROGRESS BAR & FLOATING CONTROLS
+       ========================================================= -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar">
+      <span class="scroll-progress-heart">♥</span>
+    </div>
+  </div>
+
+  <header class="floating-hud" id="floating-hud">
+    <button id="hud-lock-btn" class="hud-btn hud-icon-btn" type="button" title="Secret Password Gate" aria-label="Open secret password lock screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="2.5"/>
+        <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+        <circle cx="12" cy="16" r="1.2"/>
+      </svg>
+    </button>
+
+    <button id="hud-music-btn" class="hud-btn hud-music-btn" type="button" aria-label="Toggle background music" title="Play or pause our soundtrack">
+      <span class="mini-vinyl" aria-hidden="true">
+        <span class="mini-vinyl-core"></span>
+      </span>
+      <span class="hud-music-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="hud-music-label">Our Song</span>
+    </button>
+  </header>
+
+  <!-- Chapter Quick-Jump Dots (Wrapped style) -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Story chapters">
+    <!-- Populated dynamically via script.js -->
+  </nav>
+
+  <!-- =========================================================
+       OPTIONAL PASSWORD ENTRY MODAL / GATE
+       (Enable automatically on load in script.js STORY_CONFIG.password.enabled = true,
+        or click the lock icon at top-left anytime to preview it!)
+       ========================================================= -->
+  <div id="password-gate" class="password-gate" role="dialog" aria-modal="true" aria-labelledby="pw-title" hidden>
+    <div class="pw-backdrop"></div>
+    <div class="pw-card" id="pw-card">
+      <button type="button" id="pw-close-btn" class="pw-close-btn" aria-label="Close password modal">×</button>
+      <div class="pw-seal">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 54s-20-12.5-24-24C4.8 20.8 10.6 12 20 12c5.2 0 9.4 2.7 12 6.8C34.6 14.7 38.8 12 44 12c9.4 0 15.2 8.8 12 18-4 11.5-24 24-24 24z"/>
+        </svg>
+      </div>
+      <p class="pw-eyebrow">Private Edition · For Your Eyes Only</p>
+      <h2 id="pw-title" class="pw-title">A Secret Just For Us</h2>
+      <p class="pw-desc">Enter our little secret code to unlock our 2026 story.</p>
+
+      <form id="pw-form" class="pw-form" autocomplete="off">
+        <div class="pw-input-wrap">
+          <input id="pw-input" class="pw-input" type="password" inputmode="text" placeholder="Enter secret code…" aria-label="Secret code">
+          <button type="button" id="pw-toggle-vis" class="pw-vis-btn" aria-label="Show or hide password">Show</button>
+        </div>
+        <p id="pw-hint" class="pw-hint"></p>
+        <p id="pw-error" class="pw-error" role="alert"></p>
+        <button type="submit" class="btn-romantic btn-primary pw-submit">
+          <span>Unlock Our Story</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main id="story-main">
+    <!-- =========================================================
+         SECTION 1 — WELCOME SCREEN
+         ========================================================= -->
+    <section id="welcome" class="story-section section-dark welcome-section" data-chapter="Welcome">
+      <div class="aurora-layer" aria-hidden="true">
+        <span class="aurora-blob blob-1"></span>
+        <span class="aurora-blob blob-2"></span>
+        <span class="aurora-blob blob-3"></span>
+      </div>
+      <div class="floating-hearts-bg" id="welcome-hearts-bg" aria-hidden="true"></div>
+
+      <div class="welcome-inner">
+        <div class="welcome-badge reveal-stagger">
+          <span class="badge-dot"></span>
+          <span>A Private Love Story · Jan – Dec 2026</span>
+          <span class="badge-dot"></span>
+        </div>
+
+        <div class="welcome-emblem reveal-stagger" aria-hidden="true">
+          <span class="emblem-halo"></span>
+          <span class="emblem-ring ring-outer"></span>
+          <span class="emblem-ring ring-inner"></span>
+          <span class="emblem-year">2026</span>
+          <svg class="emblem-heart" viewBox="0 0 64 64">
+            <path d="M32 54s-20-12.5-24-24C4.8 20.8 10.6 12 20 12c5.2 0 9.4 2.7 12 6.8C34.6 14.7 38.8 12 44 12c9.4 0 15.2 8.8 12 18-4 11.5-24 24-24 24z"/>
+          </svg>
+        </div>
+
+        <h1 class="welcome-title" id="welcome-title" aria-label="Your 2026 Wrapped">
+          <span class="title-line"><span class="word-mask"><span class="word-inner">Your</span></span> <span class="word-mask"><span class="word-inner italic-accent">2026</span></span></span>
+          <span class="title-line"><span class="word-mask"><span class="word-inner rose-shimmer">Wrapped</span></span></span>
+        </h1>
+
+        <p class="welcome-subtitle reveal-stagger" id="welcome-subtitle">
+          A little journey through my favorite year with my favorite person.
+        </p>
+
+        <p class="welcome-dedication reveal-stagger">
+          For <span class="accent-hand" data-config="herName">Dhanya D</span> · With all my heart, <span class="accent-hand" data-config="myName">Makizh N</span>
+        </p>
+
+        <div class="welcome-actions reveal-stagger">
+          <button id="btn-begin" class="btn-romantic btn-primary btn-magnetic" type="button">
+            <span class="btn-sheen"></span>
+            <span class="btn-text">Begin Our Story</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.8-9.3-9.3C1.4 7.7 3.7 4 7.4 4c2.1 0 3.8 1.2 4.6 2.8C12.8 5.2 14.5 4 16.6 4c3.7 0 6 3.7 4.7 7.2-1.8 4.5-9.3 9.3-9.3 9.3z"/></svg>
+          </button>
+          <p class="welcome-tip">♪ Turn sound on for the full experience</p>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-label">Scroll gently</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 — INTRO
+         ========================================================= -->
+    <section id="intro" class="story-section section-velvet intro-section" data-chapter="Intro">
+      <div class="intro-spotlight" aria-hidden="true"></div>
+      <div class="intro-frame reveal-scale">
+        <span class="frame-corner corner-tl" aria-hidden="true"></span>
+        <span class="frame-corner corner-tr" aria-hidden="true"></span>
+        <span class="frame-corner corner-bl" aria-hidden="true"></span>
+        <span class="frame-corner corner-br" aria-hidden="true"></span>
+
+        <p class="section-eyebrow light-eyebrow reveal-up">Chapter 00 · A Quiet Pause</p>
+
+        <blockquote class="intro-quote" id="intro-quote">
+          Before this year ends, there’s something I want you to see…
+        </blockquote>
+
+        <div class="ornament-divider reveal-up" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24"><path d="M12 21s-8-5-9.8-9.8C1 7.6 3.4 4 7.2 4c2.2 0 3.9 1.2 4.8 2.9C12.9 5.2 14.6 4 16.8 4c3.8 0 6.2 3.6 5 7.2C20 16 12 21 12 21z"/></svg>
+          <span></span>
+        </div>
+
+        <p class="intro-whisper reveal-up">
+          365 sunrises, 12 unforgettable chapters, countless smiles — and every single one of them felt warmer because of you.
+        </p>
+
+        <div class="intro-meta reveal-up">
+          <div class="intro-pill">12 Months</div>
+          <div class="intro-pill" id="intro-moments-pill">36 Moments</div>
+          <div class="intro-pill">12 Letters</div>
+          <div class="intro-pill">1 Forever</div>
+        </div>
+
+        <button id="btn-lets-go" class="btn-romantic btn-glass btn-magnetic reveal-up" type="button">
+          <span class="btn-sheen"></span>
+          <span class="btn-text">Let’s Go</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 — OUR 2026 TIMELINE (12 Months)
+         ========================================================= -->
+    <section id="timeline" class="story-section section-cream timeline-section" data-chapter="Timeline">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Chapter 01 · January to December</p>
+          <h2 class="section-title">Our 2026 <span class="italic-accent">Timeline</span></h2>
+          <p class="section-subtitle">
+            Twelve chapters of laughter, quiet nights, little adventures, and falling for you all over again. Tap any Polaroid to relive the moment up close.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sticky Quick-Jump Month Strip -->
+      <div class="month-nav-shell" id="month-nav-shell">
+        <nav class="month-nav" id="month-nav" aria-label="Jump to a month">
+          <!-- Populated dynamically -->
+        </nav>
+      </div>
+
+      <!-- 12 Separate Monthly Sections injected dynamically from STORY_CONFIG.months -->
+      <div id="timeline-months" class="timeline-months"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 — OUR LOVE STATISTICS (Spotify Wrapped Style)
+         ========================================================= -->
+    <section id="stats" class="story-section section-dark stats-section" data-chapter="Love Stats">
+      <div class="aurora-layer stats-aurora" aria-hidden="true">
+        <span class="aurora-blob blob-s1"></span>
+        <span class="aurora-blob blob-s2"></span>
+        <span class="aurora-blob blob-s3"></span>
+      </div>
+      <div class="container">
+        <div class="section-header header-light reveal-up">
+          <p class="section-eyebrow light-eyebrow">Chapter 02 · Your Year With Me</p>
+          <h2 class="section-title">Our Love <span class="italic-accent rose-shimmer">Statistics</span></h2>
+          <p class="section-subtitle">
+            If 2026 had a Spotify Wrapped just for my heart, every single chart would point straight back to you.
+          </p>
+        </div>
+
+        <!-- Big Hero Counters Row -->
+        <div id="stats-counters" class="stats-counters"></div>
+
+        <!-- Wrapped Highlight Bento Cards (3D tilt enabled via JS) -->
+        <div id="stats-bento" class="stats-bento"></div>
+
+        <!-- Animated Breakdown Bars + Heartline SVG -->
+        <div class="stats-lower-grid">
+          <div class="stats-panel reveal-up">
+            <div class="stats-panel-head">
+              <span class="panel-tag">Heart Telemetry</span>
+              <h3>Where My Heart Spent 2026</h3>
+            </div>
+            <div id="stats-bars" class="stats-bars"></div>
+          </div>
+
+          <div class="stats-panel stats-pulse-panel reveal-up">
+            <div class="stats-panel-head">
+              <span class="panel-tag">Live Rhythm</span>
+              <h3>Every Time You Said My Name</h3>
+            </div>
+            <div class="heartbeat-chart-wrap" aria-hidden="true">
+              <svg id="heartbeat-svg" class="heartbeat-svg" viewBox="0 0 420 120" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="pulseLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f2bdc7" stop-opacity="0.25"/>
+                    <stop offset="45%" stop-color="#f7d6c8"/>
+                    <stop offset="80%" stop-color="#e38297"/>
+                    <stop offset="100%" stop-color="#f5d5c6"/>
+                  </linearGradient>
+                </defs>
+                <path class="heartbeat-grid" d="M0 60 H420 M0 30 H420 M0 90 H420"/>
+                <path id="heartbeat-path" class="heartbeat-path" d="M0 62 L58 62 L72 52 L84 62 L106 62 L118 22 L134 102 L150 42 L166 62 L212 62 L226 48 L240 62 L262 62 L276 16 L292 106 L308 38 L322 62 L370 62 L384 52 L396 62 L420 62"/>
+              </svg>
+            </div>
+            <p class="pulse-caption">
+              Status: <strong class="rose-shimmer">Still skipping a beat for you</strong>
+            </p>
+            <button id="btn-celebrate-stats" class="btn-romantic btn-glass btn-sm" type="button">
+              <span>Shower Us in Hearts</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-9.8-9.8C1 7.6 3.4 4 7.2 4c2.2 0 3.9 1.2 4.8 2.9C12.9 5.2 14.6 4 16.8 4c3.8 0 6.2 3.6 5 7.2C20 16 12 21 12 21z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 — THE LITTLE THINGS I LOVE ABOUT YOU
+         ========================================================= -->
+    <section id="reasons" class="story-section section-blush reasons-section" data-chapter="Little Things">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Chapter 03 · Secret Notes</p>
+          <h2 class="section-title">The Little Things I <span class="italic-accent">Love About You</span></h2>
+          <p class="section-subtitle">
+            Sixteen small reasons my heart chose you a thousand times over this year. Tap each sealed card to unwrap a note.
+          </p>
+        </div>
+
+        <div class="reasons-toolbar reveal-up">
+          <div class="reasons-progress-box">
+            <span id="reasons-count-label">0 of 16 unwrapped</span>
+            <div class="reasons-meter">
+              <div id="reasons-meter-fill" class="reasons-meter-fill"></div>
+            </div>
+          </div>
+          <div class="reasons-actions">
+            <button id="btn-reasons-reveal-all" class="chip-btn" type="button">Unwrap All</button>
+            <button id="btn-reasons-shuffle" class="chip-btn" type="button">Shuffle</button>
+            <button id="btn-reasons-reset" class="chip-btn" type="button">Fold All</button>
+          </div>
+        </div>
+
+        <!-- 16 Interactive 3D Flip Note Cards injected dynamically -->
+        <div id="reasons-grid" class="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6 — OUR SOUNDTRACK
+         ========================================================= -->
+    <section id="soundtrack" class="story-section section-velvet soundtrack-section" data-chapter="Soundtrack">
+      <div class="container">
+        <div class="section-header header-light reveal-up">
+          <p class="section-eyebrow light-eyebrow">Chapter 04 · Press Play</p>
+          <h2 class="section-title">Our <span class="italic-accent rose-shimmer">Soundtrack</span></h2>
+          <p class="section-subtitle">
+            Every love story has a melody that takes you right back to the feeling of home. This one is ours.
+          </p>
+        </div>
+
+        <div class="turntable-card reveal-scale" id="turntable-card">
+          <!-- Vinyl & Cover Side -->
+          <div class="turntable-visual">
+            <div class="album-stage">
+              <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-sheen"></div>
+                <div class="vinyl-label">
+                  <span class="vinyl-label-year">2026</span>
+                  <span class="vinyl-label-heart">♥</span>
+                  <span class="vinyl-label-dot"></span>
+                </div>
+              </div>
+              <div class="album-cover" id="album-cover">
+                <img id="album-cover-img" src="" alt="Romantic song cover artwork" loading="lazy" style="object-position: 50% 34%;">
+                <div class="album-cover-overlay">
+                  <span class="album-corner-tag">Side A · Our Anthem</span>
+                </div>
+              </div>
+              <div class="tonearm" id="tonearm" aria-hidden="true">
+                <span class="tonearm-base"></span>
+                <span class="tonearm-rod"></span>
+                <span class="tonearm-head"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls & Lyrics Side -->
+          <div class="turntable-info">
+            <span class="now-playing-pill" id="now-playing-pill">
+              <span class="np-dot"></span>
+              <span id="np-status-text">Ready to play</span>
+            </span>
+
+            <h3 id="track-title" class="track-title">Our Favorite Song</h3>
+            <p id="track-artist" class="track-artist">Replace with your artist name</p>
+
+            <!-- Live Equalizer Bars -->
+            <div class="equalizer" id="equalizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Interactive Progress Bar -->
+            <div class="audio-progress-group">
+              <input id="audio-seek" class="audio-seek" type="range" min="0" max="100" value="0" aria-label="Seek audio position">
+              <div class="audio-times">
+                <span id="audio-current-time">0:00</span>
+                <span id="audio-duration">0:00</span>
+              </div>
+            </div>
+
+            <!-- Main Playback Controls -->
+            <div class="audio-controls">
+              <button id="audio-restart-btn" class="player-icon-btn" type="button" aria-label="Restart song" title="Restart">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5"/></svg>
+              </button>
+
+              <button id="audio-play-btn" class="player-play-btn" type="button" aria-label="Play song">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+              </button>
+
+              <button id="audio-mute-btn" class="player-icon-btn" type="button" aria-label="Mute or unmute" title="Mute">
+                <svg class="icon-vol-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                <svg class="icon-vol-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM16 9l5 6M21 9l-5 6"/></svg>
+              </button>
+            </div>
+
+            <div class="audio-volume-row">
+              <span class="vol-label">Volume</span>
+              <input id="audio-volume" class="audio-volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+            </div>
+
+            <!-- Rotating Lyric / Memory Highlight Box -->
+            <div class="lyric-strip" id="lyric-strip">
+              <p id="lyric-line" class="lyric-line">“And in the quiet corners of ordinary days, I found forever in your voice.”</p>
+            </div>
+
+            <p id="track-note" class="track-note">
+              Plays a dreamy background ballad automatically when you begin our story — or drop <code>audio/perfect.mp3</code> into <code>STORY_CONFIG.soundtrack.audioSrc</code> for the exact track.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden customizable HTML5 audio element -->
+      <audio id="bg-audio" preload="metadata" loop></audio>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7 — UNFILTERED US (Private Scrapbook)
+         ========================================================= -->
+    <section id="unfiltered" class="story-section section-paper unfiltered-section" data-chapter="Unfiltered Us">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Chapter 05 · Behind the Scenes</p>
+          <h2 class="section-title">Unfiltered <span class="italic-accent">Us</span></h2>
+          <p class="section-subtitle">
+            The blurry laughs, silly screenshots, inside jokes, and unscripted moments that make me love us even more than the posed photos.
+          </p>
+        </div>
+
+        <div class="scrapbook-filters reveal-up" id="scrapbook-filters" role="tablist" aria-label="Filter scrapbook memories">
+          <button class="filter-pill is-active" type="button" data-filter="all">All Chaos</button>
+          <button class="filter-pill" type="button" data-filter="funny">Funny Moments</button>
+          <button class="filter-pill" type="button" data-filter="selfie">Cute Selfies</button>
+          <button class="filter-pill" type="button" data-filter="screenshot">Silly Screenshots</button>
+          <button class="filter-pill" type="button" data-filter="joke">Inside Jokes</button>
+          <button class="filter-pill" type="button" data-filter="random">Random Memories</button>
+        </div>
+
+        <div id="scrapbook-board" class="scrapbook-board"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8 — 12 MONTHS, 12 LETTERS (Envelope Animations)
+         ========================================================= -->
+    <section id="letters" class="story-section section-cream letters-section" data-chapter="12 Letters">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Chapter 06 · 12 Honest Letters</p>
+          <h2 class="section-title">2026 — Twelve Months <span class="italic-accent">of Us</span></h2>
+          <p class="section-subtitle">
+            The Love We Discovered Through Reality — twelve raw, unpolished letters written without pretending this year was always easy.
+          </p>
+          <blockquote class="letters-theme-quote">
+            “We didn’t spend 2026 loving each other perfectly. We spent it discovering what loving each other in real life actually means.”
+          </blockquote>
+        </div>
+
+        <div class="letters-status reveal-up">
+          <span id="letters-progress-text">0 of 12 letters opened</span>
+          <div class="letters-progress-track">
+            <div id="letters-progress-fill" class="letters-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- 12 Animated Envelopes injected dynamically -->
+        <div id="envelopes-grid" class="envelopes-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 9 — OUR 2027 WISHLIST
+         ========================================================= -->
+    <section id="wishlist" class="story-section section-twilight wishlist-section" data-chapter="2027 Wishlist">
+      <div class="lantern-layer" aria-hidden="true">
+        <span class="lantern lantern-1"></span>
+        <span class="lantern lantern-2"></span>
+        <span class="lantern lantern-3"></span>
+        <span class="lantern lantern-4"></span>
+        <span class="lantern lantern-5"></span>
+      </div>
+      <div class="container">
+        <div class="section-header header-light reveal-up">
+          <p class="section-eyebrow light-eyebrow">Chapter 07 · Looking Ahead</p>
+          <h2 class="section-title">Our <span class="italic-accent rose-shimmer">2027 Wishlist</span></h2>
+          <p class="section-subtitle">
+            All the stamped passports, quiet mornings, wild dreams, and gentle promises waiting for us next year. Check them off together — or pin a new wish of your own.
+          </p>
+        </div>
+
+        <div class="wishlist-grid" id="wishlist-grid"></div>
+
+        <!-- Interactive Add-Your-Own-Wish Composer -->
+        <div class="wish-composer reveal-up">
+          <div class="wish-composer-head">
+            <span class="panel-tag">Co-Author Our Future</span>
+            <h3>Add a Wish for Us in 2027</h3>
+          </div>
+          <form id="wish-form" class="wish-form">
+            <input id="wish-input" class="wish-input" type="text" maxlength="110" placeholder="Write a dream, place, or promise for 2027…" aria-label="New 2027 wish">
+            <select id="wish-category" class="wish-select" aria-label="Wish category">
+              <option value="places">Places to Visit</option>
+              <option value="memories">Memories to Create</option>
+              <option value="together">Things to Do Together</option>
+              <option value="promises">Promises for 2027</option>
+            </select>
+            <button type="submit" class="btn-romantic btn-primary btn-sm">
+              <span>Pin Wish</span>
+              <span aria-hidden="true">+</span>
+            </button>
+          </form>
+          <p class="wish-saved-note">Your checked dreams and added wishes save automatically on this device.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 10 — THE FINAL LOVE LETTER
+         ========================================================= -->
+    <section id="final" class="story-section section-dark final-section" data-chapter="Forever">
+      <div class="final-aurora" aria-hidden="true">
+        <span class="final-glow-orb orb-a"></span>
+        <span class="final-glow-orb orb-b"></span>
+      </div>
+      <div class="final-sparkles" id="final-sparkles" aria-hidden="true"></div>
+
+      <div class="final-inner">
+        <p class="section-eyebrow light-eyebrow reveal-up">Epilogue · Forever To Go</p>
+
+        <!-- Glowing Beating Heart Centerpiece -->
+        <div class="final-heart-stage reveal-scale">
+          <span class="heart-ripple ripple-1"></span>
+          <span class="heart-ripple ripple-2"></span>
+          <span class="heart-ripple ripple-3"></span>
+          <button id="final-heart-btn" class="final-heart-btn" type="button" aria-label="Send a shower of hearts">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <radialGradient id="finalHeartGrad" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#ffdce2"/>
+                  <stop offset="45%" stop-color="#e37c94"/>
+                  <stop offset="100%" stop-color="#8b1e3f"/>
+                </radialGradient>
+              </defs>
+              <path fill="url(#finalHeartGrad)" d="M50 86C50 86 12 62 12 35.5C12 22.2 22.6 12 35.5 12C43 12 48.2 16 50 21.5C51.8 16 57 12 64.5 12C77.4 12 88 22.2 88 35.5C88 62 50 86 50 86Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="final-letter-body">
+          <p class="final-line reveal-slow" style="--d: 0.1s;">2026 was beautiful because it had you in it.</p>
+          <p class="final-line reveal-slow" style="--d: 0.35s;">But if there’s one thing I wish for,</p>
+          <p class="final-line final-line-highlight reveal-slow" style="--d: 0.6s;">it’s to keep choosing you in every year that follows.</p>
+
+          <div class="ornament-divider final-divider reveal-slow" style="--d: 0.85s;" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24"><path d="M12 21s-8-5-9.8-9.8C1 7.6 3.4 4 7.2 4c2.2 0 3.9 1.2 4.8 2.9C12.9 5.2 14.6 4 16.8 4c3.8 0 6.2 3.6 5 7.2C20 16 12 21 12 21z"/></svg>
+            <span></span>
+          </div>
+
+          <p class="final-climax reveal-slow" style="--d: 1.05s;">
+            You’re not just my favorite memory of 2026.<br>
+            <span class="rose-shimmer italic-accent">You’re my favorite person in every year.</span>
+          </p>
+        </div>
+
+        <!-- Names & Special Date Card -->
+        <div class="final-signature-card reveal-up">
+          <div class="sig-row">
+            <div class="sig-block">
+              <span class="sig-label">For</span>
+              <span class="sig-name" data-config="herName">Dhanya D</span>
+            </div>
+            <span class="sig-ampersand">&amp;</span>
+            <div class="sig-block">
+              <span class="sig-label">Always Yours</span>
+              <span class="sig-name" data-config="myName">Makizh N</span>
+            </div>
+          </div>
+          <div class="sig-date-wrap">
+            <span class="sig-date-line"></span>
+            <span class="sig-date" data-config="specialDate">[Our Special Date]</span>
+            <span class="sig-date-line"></span>
+          </div>
+        </div>
+
+        <!-- Special Final Secret Letter Trigger -->
+        <div class="soul-letter-cta reveal-up">
+          <p class="soul-cta-eyebrow">One Last Secret · Written Just For You</p>
+          <button id="btn-soul-letter" class="soul-envelope-btn" type="button" aria-label="Open A Letter to My Soul Fighting Girl">
+            <span class="soul-env-glow" aria-hidden="true"></span>
+            <span class="soul-env-seal" aria-hidden="true">👑</span>
+            <span class="soul-env-copy">
+              <span class="soul-env-title">A Letter to My Soul Fighting Girl</span>
+              <span class="soul-env-sub">Tap to watch me write this for you with a pen ✒</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="final-actions reveal-up">
+          <button id="btn-thousand-hearts" class="btn-romantic btn-glass btn-magnetic" type="button">
+            <span>Send a Thousand Hearts</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-9.8-9.8C1 7.6 3.4 4 7.2 4c2.2 0 3.9 1.2 4.8 2.9C12.9 5.2 14.6 4 16.8 4c3.8 0 6.2 3.6 5 7.2C20 16 12 21 12 21z"/></svg>
+          </button>
+
+          <button id="btn-replay" class="btn-romantic btn-primary btn-magnetic" type="button">
+            <span class="btn-sheen"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5"/></svg>
+            <span class="btn-text">Replay Our Story</span>
+          </button>
+        </div>
+
+        <footer class="final-footer">
+          <p>Handcrafted with endless love by Makizh N for Dhanya D · Here’s to every year still ahead of us.</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CINEMATIC POLAROID LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery viewer" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">×</button>
+    <button type="button" class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+
+    <div class="lightbox-stage">
+      <figure class="lightbox-polaroid" id="lightbox-polaroid">
+        <div class="lightbox-img-frame">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <figcaption class="lightbox-caption-wrap">
+          <div class="lightbox-meta-top">
+            <span id="lightbox-context" class="lightbox-context">January 2026</span>
+            <span id="lightbox-date" class="lightbox-date">Jan 14, 2026</span>
+          </div>
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <div class="lightbox-bottom-bar">
+            <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+            <button type="button" id="lightbox-heart-btn" class="lightbox-heart-btn" aria-label="Love this memory">
+              <span class="lb-heart-icon">♥</span>
+              <span id="lightbox-heart-label">Save Love</span>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HANDWRITTEN LETTER READER MODAL
+       ========================================================= -->
+  <div id="letter-modal" class="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title" hidden>
+    <div class="letter-modal-backdrop" id="letter-modal-backdrop"></div>
+    <article class="letter-sheet" id="letter-sheet">
+      <button type="button" class="letter-close-btn" id="letter-close-btn" aria-label="Seal and close letter">×</button>
+      <div class="letter-stamp-row">
+        <span class="letter-postmark" id="letter-postmark">JAN · 2026</span>
+        <span class="letter-wax-mini" aria-hidden="true">♥</span>
+      </div>
+      <p class="letter-salutation" id="letter-salutation">My dearest Dhanya D,</p>
+      <h3 class="letter-modal-title" id="letter-modal-title">January — The Beginning of Our Reality</h3>
+      <p class="letter-meaning" id="letter-meaning"></p>
+      <div class="letter-body" id="letter-body"></div>
+      <div class="letter-memory-slot" id="letter-memory-slot">
+        <span class="letter-memory-tag">Photo / Memory Placeholder</span>
+        <p id="letter-memory-text" class="letter-memory-text"></p>
+      </div>
+      <p class="letter-closing-line" id="letter-closing-line"></p>
+      <div class="letter-signoff">
+        <p class="letter-closing">With honesty and care,</p>
+        <p class="letter-signature" data-config="myName">Makizh N</p>
+      </div>
+      <div class="letter-nav-footer">
+        <button type="button" class="chip-btn" id="letter-prev-btn">← Prev Month</button>
+        <button type="button" class="btn-romantic btn-primary btn-sm" id="letter-seal-btn">Seal Letter ♥</button>
+        <button type="button" class="chip-btn" id="letter-next-btn">Next Month →</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- =========================================================
+       FINAL HANDWRITING PEN-ANIMATION MODAL
+       (A Letter to My Soul Fighting Girl)
+       ========================================================= -->
+  <div id="soul-letter-modal" class="soul-modal" role="dialog" aria-modal="true" aria-labelledby="soul-modal-title" hidden>
+    <div class="soul-modal-backdrop" id="soul-modal-backdrop"></div>
+    <article class="soul-paper" id="soul-paper">
+      <button type="button" class="soul-close-btn" id="soul-close-btn" aria-label="Close letter">×</button>
+
+      <div class="soul-paper-head">
+        <span class="soul-postmark">Final Letter · 2026</span>
+        <span class="soul-writing-badge" id="soul-writing-badge">
+          <span class="sw-dot"></span>
+          <span id="soul-writing-status">Writing live…</span>
+        </span>
+      </div>
+
+      <h3 id="soul-modal-title" class="soul-modal-title">A Letter to My Soul Fighting Girl</h3>
+
+      <div class="soul-writing-area" id="soul-writing-area">
+        <p class="soul-hand-greeting" id="soul-greeting"></p>
+        <p class="soul-hand-body" id="soul-body"></p>
+        <p class="soul-hand-sign" id="soul-sign"></p>
+        <span id="pen-cursor" class="pen-cursor" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <defs>
+              <linearGradient id="penGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7dfc8"/>
+                <stop offset="50%" stop-color="#c98572"/>
+                <stop offset="100%" stop-color="#5c1b30"/>
+              </linearGradient>
+            </defs>
+            <!-- Elegant slanted fountain pen nib touching bottom-left tip (x=4, y=60) -->
+            <path d="M5 59 L18 32 L46 6 C50 2 56 3 59 6 C62 9 62 15 58 19 L32 46 Z" fill="url(#penGoldGrad)" stroke="#3d1120" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M18 32 L32 46" stroke="#fae8da" stroke-width="1.6" opacity="0.7"/>
+            <path d="M5 59 L21 43" stroke="#2c0c17" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="23" cy="41" r="2.2" fill="#2c0c17"/>
+            <circle cx="5" cy="59" r="3" fill="#f7c87e" opacity="0.85"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="soul-actions-row">
+        <button type="button" class="chip-btn" id="soul-replay-btn">↺ Watch Again</button>
+        <button type="button" class="chip-btn" id="soul-skip-btn">Show Full Letter</button>
+        <button type="button" class="btn-romantic btn-primary btn-sm" id="soul-done-btn">Keep in My Heart ♥</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Toast notification for delightful micro-feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
